@@ -16,7 +16,7 @@ noisePSD = @(f) (f >= 50 & f <= 100) .* ...
 psdPosFreq = noisePSD(posFreq);
 
 trueCoefs = [10, 3, 3];
-targetSNR = 10;
+targetSNR = 5;
 rawTrueSig = crcbgenqcsig(dataX, 1, trueCoefs);
 trueSigNorm = sqrt(real(innerprodpsd( ...
     rawTrueSig, rawTrueSig, sampFreq, psdPosFreq)));
@@ -41,6 +41,7 @@ I.rmax = [180, 10, 10];
 % Run 8 independent PSO searches, each with 1000 iterations
 psoParams = struct('maxSteps', 1000);
 nRuns = 8;
+%SDM: Bad variable name 'O'. Use more descriptive names.
 O = crcbqcpso(I, psoParams, nRuns);
 
 fprintf('Best run: %d of %d\n', O.bestRun, nRuns);
